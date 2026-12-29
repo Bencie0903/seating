@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
+<title>Seating Chart</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='%238c6b74'/%3E%3Cg fill='%23e7b8be'%3E%3Ccircle cx='16' cy='4' r='3'/%3E%3Ccircle cx='28' cy='16' r='3'/%3E%3Ccircle cx='16' cy='28' r='3'/%3E%3Ccircle cx='4' cy='16' r='3'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Montserrat:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=4ce8955b">
+</head>
+<body>
+<header>
+  <h1>Seating Chart</h1>
+  <p id="counts" aria-live="polite"></p>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="View">
+      <button id="v-floor" type="button">Room</button><button id="v-list" type="button">List</button><button id="v-guests" type="button" class="phone">Guests</button>
+    </div>
+    <button id="undo" type="button">Undo</button>
+    <button id="redo" type="button">Redo</button>
+    <button id="more" type="button" class="phone" aria-expanded="false" aria-controls="extras">More</button>
+    <div id="extras">
+    <button id="add-table" type="button">Add table</button>
+    <button id="arrange" type="button">Arrange</button>
+    <button id="open" type="button">Open file</button>
+    <button id="save" type="button">Save file</button>
+    <button id="print" type="button">Print</button>
+    </div>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+<main>
+  <aside id="pool" aria-label="Guests without a seat">
+    <h2>Not seated <span id="pool-n"></span></h2>
+    <button id="sync" type="button">Connect Google Sheet</button>
+    <form id="add-form" autocomplete="off">
+      <input id="search" type="search" aria-label="Find or add a guest" placeholder="Find or add a guest" maxlength="60">
+    </form>
+    <button id="add-many" class="link" type="button">Paste a whole list</button>
+    <ul id="pool-list"></ul>
+  </aside>
+  <section id="floor" aria-label="Room layout">
+    <div id="world-size"><div id="world" class="only-gardens"></div></div>
+    <p class="note">Drag a table to move it, or its ↻ to turn it. Outline from city building records. Table spots are estimates until Bacchus confirms a floor plan.</p>
+    <div class="zoom"><button id="z-garden" type="button">Gardens</button><button id="z-all" type="button">Whole restaurant</button><button id="z-move" type="button" class="phone" aria-pressed="false">Move tables</button><span class="steps"><button id="z-fit" type="button" class="phone">Show all</button><button id="z-out" type="button" aria-label="Zoom out">−</button><button id="z-in" type="button" aria-label="Zoom in">+</button></span></div>
+  </section>
+  <section id="list" aria-label="Tables as a list"></section>
+</main>
+<div id="hint" role="status" hidden></div>
+<dialog id="dlg"></dialog>
+<script src="app.js?v=4ce8955b"></script>
+</body>
+</html>
